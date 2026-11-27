@@ -9,11 +9,8 @@ use tabs: true
 				4-s:Humanoid
 			3-o:skeleton
 				4-v:meshPath
-					5-s:AnimationsCollection/Rig/FortniteHumanoid.fbx
+					5-s:Packages/Animations Collection/Rig/Mixamo.fbx
 			3-o:worldSettings
-				4-o:rotationOffset
-					5-v:x
-						6-f:90
 				4-o:scaleFactor
 					5-v:x
 						6-f:2
@@ -22,17 +19,6 @@ use tabs: true
 					5-v:z
 						6-f:2
 			3-o:autoRigRules
-				4-a:ignoreBonesStartsWith
-					5-k:i
-						6-v:d
-							7-s:ik_
-				4-a:ignoreBonesContains
-					5-k:i
-						6-v:d
-							7-s:_twist_
-					5-k:i
-						6-v:d
-							7-s:_metacarpal_
 			3-a:mapping
 				4-k:item
 					5-v:first
@@ -42,9 +28,20 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_02_l
+										10-s:mixamorig1:LeftHandIndex2
 									9-v:index
-										10-i:81
+										10-i:17
+				4-k:item
+					5-v:first
+						6-s:Neck
+					5-o:second
+						6-a:bones
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:Neck
+									9-v:index
+										10-i:5
 				4-k:item
 					5-v:first
 						6-s:RightFoot
@@ -53,9 +50,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:foot_r
+										10-s:mixamorig1:RightFoot
 									9-v:index
-										10-i:90
+										10-i:63
 				4-k:item
 					5-v:first
 						6-s:RightThumbProximal
@@ -64,9 +61,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_01_r
+										10-s:mixamorig1:RightHandThumb1
 									9-v:index
-										10-i:49
+										10-i:36
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightHandThumb4
+									9-v:index
+										10-i:39
 				4-k:item
 					5-v:first
 						6-s:RightThumbIntermediate
@@ -75,9 +78,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_02_r
+										10-s:mixamorig1:RightHandThumb2
 									9-v:index
-										10-i:50
+										10-i:37
 				4-k:item
 					5-v:first
 						6-s:Head
@@ -86,9 +89,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:head
+										10-s:mixamorig1:Head
 									9-v:index
-										10-i:10
+										10-i:6
 				4-k:item
 					5-v:first
 						6-s:RightRingProximal
@@ -97,9 +100,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_01_r
+										10-s:mixamorig1:RightHandRing1
 									9-v:index
-										10-i:46
+										10-i:48
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightHandRing4
+									9-v:index
+										10-i:51
 				4-k:item
 					5-v:first
 						6-s:LeftThumbDistal
@@ -108,9 +117,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_03_l
+										10-s:mixamorig1:LeftHandThumb3
 									9-v:index
-										10-i:78
+										10-i:14
 				4-k:item
 					5-v:first
 						6-s:LeftShoulder
@@ -119,9 +128,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:clavicle_l
+										10-s:mixamorig1:LeftShoulder
 									9-v:index
-										10-i:58
+										10-i:8
 				4-k:item
 					5-v:first
 						6-s:Chest
@@ -130,21 +139,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:spine_02
+										10-s:mixamorig1:Spine1
 									9-v:index
-										10-i:4
-							7-k:i
-								8-o:d
-									9-v:name
-										10-s:spine_03
-									9-v:index
-										10-i:5
-							7-k:i
-								8-o:d
-									9-v:name
-										10-s:spine_04
-									9-v:index
-										10-i:6
+										10-i:3
 				4-k:item
 					5-v:first
 						6-s:LeftUpperLeg
@@ -153,9 +150,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thigh_l
+										10-s:mixamorig1:LeftUpLeg
 									9-v:index
-										10-i:95
+										10-i:56
 				4-k:item
 					5-v:first
 						6-s:Spine
@@ -164,9 +161,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:spine_01
+										10-s:mixamorig1:Spine
 									9-v:index
-										10-i:3
+										10-i:2
 				4-k:item
 					5-v:first
 						6-s:RightLowerLeg
@@ -175,9 +172,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:calf_r
+										10-s:mixamorig1:RightLeg
 									9-v:index
-										10-i:88
+										10-i:62
 				4-k:item
 					5-v:first
 						6-s:LeftLittleProximal
@@ -186,9 +183,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_01_l
+										10-s:mixamorig1:LeftHandPinky1
 									9-v:index
-										10-i:69
+										10-i:28
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftHandPinky4
+									9-v:index
+										10-i:31
 				4-k:item
 					5-v:first
 						6-s:LeftThumbProximal
@@ -197,9 +200,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_01_l
+										10-s:mixamorig1:LeftHandThumb1
 									9-v:index
-										10-i:76
+										10-i:12
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftHandThumb4
+									9-v:index
+										10-i:15
 				4-k:item
 					5-v:first
 						6-s:RightLittleDistal
@@ -208,9 +217,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_03_r
+										10-s:mixamorig1:RightHandPinky3
 									9-v:index
-										10-i:44
+										10-i:54
 				4-k:item
 					5-v:first
 						6-s:LeftLittleDistal
@@ -219,9 +228,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_03_l
+										10-s:mixamorig1:LeftHandPinky3
 									9-v:index
-										10-i:71
+										10-i:30
 				4-k:item
 					5-v:first
 						6-s:RightLittleIntermediate
@@ -230,9 +239,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_02_r
+										10-s:mixamorig1:RightHandPinky2
 									9-v:index
-										10-i:43
+										10-i:53
 				4-k:item
 					5-v:first
 						6-s:LeftRingDistal
@@ -241,9 +250,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_03_l
+										10-s:mixamorig1:LeftHandRing3
 									9-v:index
-										10-i:75
+										10-i:26
 				4-k:item
 					5-v:first
 						6-s:RightHand
@@ -252,9 +261,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:hand_r
+										10-s:mixamorig1:RightHand
 									9-v:index
-										10-i:36
+										10-i:35
 				4-k:item
 					5-v:first
 						6-s:RightToes
@@ -263,9 +272,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ball_r
+										10-s:mixamorig1:RightToeBase
 									9-v:index
-										10-i:91
+										10-i:64
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightToe_End
+									9-v:index
+										10-i:65
 				4-k:item
 					5-v:first
 						6-s:LeftIndexProximal
@@ -274,9 +289,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_01_l
+										10-s:mixamorig1:LeftHandIndex1
 									9-v:index
-										10-i:80
+										10-i:16
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftHandIndex4
+									9-v:index
+										10-i:19
 				4-k:item
 					5-v:first
 						6-s:RightLowerArm
@@ -285,9 +306,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:lowerarm_r
+										10-s:mixamorig1:RightForeArm
 									9-v:index
-										10-i:33
+										10-i:34
 				4-k:item
 					5-v:first
 						6-s:RightLittleProximal
@@ -296,9 +317,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_01_r
+										10-s:mixamorig1:RightHandPinky1
 									9-v:index
-										10-i:42
+										10-i:52
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightHandPinky4
+									9-v:index
+										10-i:55
 				4-k:item
 					5-v:first
 						6-s:RightIndexDistal
@@ -307,9 +334,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_03_r
+										10-s:mixamorig1:RightHandIndex3
 									9-v:index
-										10-i:55
+										10-i:42
 				4-k:item
 					5-v:first
 						6-s:RightRingIntermediate
@@ -318,9 +345,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_02_r
+										10-s:mixamorig1:RightHandRing2
 									9-v:index
-										10-i:47
+										10-i:49
 				4-k:item
 					5-v:first
 						6-s:LeftLowerArm
@@ -329,9 +356,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:lowerarm_l
+										10-s:mixamorig1:LeftForeArm
 									9-v:index
-										10-i:60
+										10-i:10
 				4-k:item
 					5-v:first
 						6-s:LeftThumbIntermediate
@@ -340,9 +367,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_02_l
+										10-s:mixamorig1:LeftHandThumb2
 									9-v:index
-										10-i:77
+										10-i:13
 				4-k:item
 					5-v:first
 						6-s:RightThumbDistal
@@ -351,9 +378,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thumb_03_r
+										10-s:mixamorig1:RightHandThumb3
 									9-v:index
-										10-i:51
+										10-i:38
 				4-k:item
 					5-v:first
 						6-s:LeftFoot
@@ -362,9 +389,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:foot_l
+										10-s:mixamorig1:LeftFoot
 									9-v:index
-										10-i:98
+										10-i:58
 				4-k:item
 					5-v:first
 						6-s:LeftIndexDistal
@@ -373,9 +400,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_03_l
+										10-s:mixamorig1:LeftHandIndex3
 									9-v:index
-										10-i:82
+										10-i:18
 				4-k:item
 					5-v:first
 						6-s:LeftRingProximal
@@ -384,9 +411,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_01_l
+										10-s:mixamorig1:LeftHandRing1
 									9-v:index
-										10-i:73
+										10-i:24
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftHandRing4
+									9-v:index
+										10-i:27
 				4-k:item
 					5-v:first
 						6-s:RightMiddleDistal
@@ -395,9 +428,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_03_r
+										10-s:mixamorig1:RightHandMiddle3
 									9-v:index
-										10-i:40
+										10-i:46
 				4-k:item
 					5-v:first
 						6-s:Hips
@@ -406,9 +439,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pelvis
+										10-s:mixamorig1:Hips
 									9-v:index
-										10-i:2
+										10-i:1
 				4-k:item
 					5-v:first
 						6-s:RightRingDistal
@@ -417,9 +450,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_03_r
+										10-s:mixamorig1:RightHandRing3
 									9-v:index
-										10-i:48
+										10-i:50
 				4-k:item
 					5-v:first
 						6-s:LeftHand
@@ -428,9 +461,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:hand_l
+										10-s:mixamorig1:LeftHand
 									9-v:index
-										10-i:63
+										10-i:11
 				4-k:item
 					5-v:first
 						6-s:LeftMiddleDistal
@@ -439,9 +472,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_03_l
+										10-s:mixamorig1:LeftHandMiddle3
 									9-v:index
-										10-i:67
+										10-i:22
 				4-k:item
 					5-v:first
 						6-s:RightIndexProximal
@@ -450,9 +483,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_01_r
+										10-s:mixamorig1:RightHandIndex1
 									9-v:index
-										10-i:53
+										10-i:40
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightHandIndex4
+									9-v:index
+										10-i:43
 				4-k:item
 					5-v:first
 						6-s:RightMiddleIntermediate
@@ -461,15 +500,21 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_01_r
+										10-s:mixamorig1:RightHandMiddle1
 									9-v:index
-										10-i:38
+										10-i:44
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_02_r
+										10-s:mixamorig1:RightHandMiddle2
 									9-v:index
-										10-i:39
+										10-i:45
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:RightHandMiddle4
+									9-v:index
+										10-i:47
 				4-k:item
 					5-v:first
 						6-s:LeftLowerLeg
@@ -478,9 +523,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:calf_l
+										10-s:mixamorig1:LeftLeg
 									9-v:index
-										10-i:96
+										10-i:57
 				4-k:item
 					5-v:first
 						6-s:LeftUpperArm
@@ -489,9 +534,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:upperarm_l
+										10-s:mixamorig1:LeftArm
 									9-v:index
-										10-i:59
+										10-i:9
 				4-k:item
 					5-v:first
 						6-s:RightUpperArm
@@ -500,9 +545,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:upperarm_r
+										10-s:mixamorig1:RightArm
 									9-v:index
-										10-i:32
+										10-i:33
 				4-k:item
 					5-v:first
 						6-s:LeftToes
@@ -511,9 +556,15 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ball_l
+										10-s:mixamorig1:LeftToeBase
 									9-v:index
-										10-i:99
+										10-i:59
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftToe_End
+									9-v:index
+										10-i:60
 				4-k:item
 					5-v:first
 						6-s:RightIndexIntermediate
@@ -522,9 +573,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:index_02_r
+										10-s:mixamorig1:RightHandIndex2
 									9-v:index
-										10-i:54
+										10-i:41
 				4-k:item
 					5-v:first
 						6-s:LeftLittleIntermediate
@@ -533,9 +584,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:pinky_02_l
+										10-s:mixamorig1:LeftHandPinky2
 									9-v:index
-										10-i:70
+										10-i:29
 				4-k:item
 					5-v:first
 						6-s:LeftRingIntermediate
@@ -544,9 +595,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:ring_02_l
+										10-s:mixamorig1:LeftHandRing2
 									9-v:index
-										10-i:74
+										10-i:25
 				4-k:item
 					5-v:first
 						6-s:UpperChest
@@ -555,9 +606,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:spine_05
+										10-s:mixamorig1:Spine2
 									9-v:index
-										10-i:7
+										10-i:4
 				4-k:item
 					5-v:first
 						6-s:RightShoulder
@@ -566,9 +617,9 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:clavicle_r
+										10-s:mixamorig1:RightShoulder
 									9-v:index
-										10-i:31
+										10-i:32
 				4-k:item
 					5-v:first
 						6-s:LeftMiddleIntermediate
@@ -577,15 +628,21 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_01_l
+										10-s:mixamorig1:LeftHandMiddle1
 									9-v:index
-										10-i:65
+										10-i:20
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:middle_02_l
+										10-s:mixamorig1:LeftHandMiddle2
 									9-v:index
-										10-i:66
+										10-i:21
+							7-k:i
+								8-o:d
+									9-v:name
+										10-s:mixamorig1:LeftHandMiddle4
+									9-v:index
+										10-i:23
 				4-k:item
 					5-v:first
 						6-s:RightUpperLeg
@@ -594,6 +651,6 @@ use tabs: true
 							7-k:i
 								8-o:d
 									9-v:name
-										10-s:thigh_r
+										10-s:mixamorig1:RightUpLeg
 									9-v:index
-										10-i:87
+										10-i:61

@@ -194,7 +194,7 @@ use tabs: true
 																						22-b:true
 																			19-o:exitTime
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Idle.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -261,7 +261,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:0
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Walk.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Walk.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -328,7 +328,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:0
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Run.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Run.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -403,7 +403,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:0.25
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Land.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Land.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -428,7 +428,7 @@ use tabs: true
 																				20-i:6
 																			19-o:exitTime
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Jump.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -463,7 +463,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:0
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Fall.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -540,7 +540,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:0
 															15-v:animation
-																16-s:AnimationsCollection/Animations/Start Walking.animation
+																16-s:Packages/Animations Collection/Animations/Start Walking.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -556,7 +556,7 @@ use tabs: true
 															15-v:resetOnPlay
 																16-b:true
 															15-v:animation
-																16-s:AnimationsCollection/Animations/Rumba Dancing.animation
+																16-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
 						6-k:i
 							7-o:d
 								8-v:type
@@ -623,7 +623,7 @@ use tabs: true
 																				20-i:2
 																			19-o:exitTime
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Jump.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -652,7 +652,7 @@ use tabs: true
 																				20-v:exitTime
 																					21-f:1
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Fall.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -677,4 +677,4 @@ use tabs: true
 																				20-i:1
 																			19-o:exitTime
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Land.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Land.animation

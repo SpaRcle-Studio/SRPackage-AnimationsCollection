@@ -82,4 +82,4 @@ use tabs: true
 															15-v:resetOnPlay
 																16-b:true
 															15-v:animation
-																16-s:AnimationsCollection/Humanoid/Animations/Idle.animation
+																16-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation

@@ -8,10 +8,10 @@ use tabs: true
 			3-v:clipName
 				4-s:Unreal Take
 			3-v:clipPath
-				4-s:AnimationsCollection/Humanoid/Raw/AS_UE5_MF_Walk_Fwd.fbx
+				4-s:Packages/Animations Collection/Humanoid/Raw/AS_UE5_MF_Walk_Fwd.fbx
 			3-o:rig
 				4-v:id
-					5-s:AnimationsCollection/Rig/FortniteHumanoid.rig
+					5-s:Packages/Animations Collection/Rig/FortniteHumanoid.rig
 			3-a:excludedBones
 				4-k:item
 					5-v:first

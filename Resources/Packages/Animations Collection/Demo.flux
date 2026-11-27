@@ -45,7 +45,7 @@ use numeric depth: false
 								-v:typeInfo
 									-s:Path
 								-v:path
-									-s:AnimationsCollection/Animations
+									-s:Packages/Animations Collection/Animations
 					-k:i
 						-o:d
 							-v:type

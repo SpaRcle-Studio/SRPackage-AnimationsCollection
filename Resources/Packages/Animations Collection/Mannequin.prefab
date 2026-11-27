@@ -23,7 +23,7 @@ use tabs: true
 							7-i:2589947885265538662
 						6-o:rig
 							7-v:id
-								8-s:AnimationsCollection/Rig/Mixamo.rig
+								8-s:Packages/Animations Collection/Rig/Mixamo.rig
 			3-k:i
 				4-o:d
 					5-v:type
@@ -83,7 +83,7 @@ use tabs: true
 																		18-v:type
 																			19-s:Sampler2D
 																		18-v:value
-																			19-s:AnimationsCollection/Textures/Diffuse.png
+																			19-s:Packages/Animations Collection/Textures/Diffuse.png
 																16-k:i
 																	17-o:d
 																		18-v:id
@@ -91,12 +91,12 @@ use tabs: true
 																		18-v:type
 																			19-s:Sampler2D
 																		18-v:value
-																			19-s:AnimationsCollection/Textures/Normal.png
+																			19-s:Packages/Animations Collection/Textures/Normal.png
 										10-o:skeleton
 											11-v:entityId
 												12-i:2589947885265538662
 										10-v:meshPath
-											11-s:AnimationsCollection/Rig/Mixamo.fbx
+											11-s:Packages/Animations Collection/Rig/Mixamo.fbx
 						6-v:name
 							7-s:Ch36
 						6-o:transform
