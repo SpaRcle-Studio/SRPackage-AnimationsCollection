@@ -14,31 +14,29 @@ use numeric depth: false
 						-k:i
 							-o:d
 								-v:name
-									-s:Walk
+									-s:Speed
+								-v:type
+									-s:Float
 						-k:i
 							-o:d
 								-v:name
-									-s:Falling
+									-s:Crouch
 						-k:i
 							-o:d
 								-v:name
-									-s:Run
-						-k:i
-							-o:d
-								-v:name
-									-s:Idle
+									-s:Grounded
 								-v:defaultBool
 									-b:true
-						-k:i
-							-o:d
-								-v:name
-									-s:Dancing
 						-k:i
 							-o:d
 								-v:name
 									-s:Jump
 								-v:type
 									-s:Trigger
+						-k:i
+							-o:d
+								-v:name
+									-s:Dance
 					-o:graph
 						-v:type
 							-s:FluxGraph
@@ -52,9 +50,9 @@ use numeric depth: false
 											-s:Native
 										-o:position
 											-v:x
-												-f:488
+												-f:700
 											-v:y
-												-f:194
+												-f:0
 										-o:native
 											-v:type
 												-s:AnimationOutputNode
@@ -67,15 +65,27 @@ use numeric depth: false
 											-s:Native
 										-o:position
 											-v:x
-												-f:102
+												-f:380
 											-v:y
-												-f:186
+												-f:0
 										-o:native
 											-v:type
-												-s:AnimationBlendNode
+												-s:AnimationSlotNode
 											-o:ptr
-												-v:alpha
-													-f:0
+												-v:slotName
+													-s:UpperBody
+												-o:boneMask
+													-a:branches
+														-k:i
+															-o:d
+																-v:bone
+																	-s:Spine
+																-v:blendDepth
+																	-i:2
+												-v:blendIn
+													-f:0.25
+												-v:blendOut
+													-f:0.35
 								-k:i
 									-o:d
 										-v:id
@@ -84,9 +94,9 @@ use numeric depth: false
 											-s:Native
 										-o:position
 											-v:x
-												-f:-405
+												-f:0
 											-v:y
-												-f:100
+												-f:0
 										-o:native
 											-v:type
 												-s:AnimationStateMachineNode
@@ -107,9 +117,11 @@ use numeric depth: false
 																			-s:AnimationEntryPointState
 																		-o:editorPosition
 																			-v:x
-																				-f:-320
+																				-f:-700
 																			-v:y
-																				-f:320
+																				-f:0
+																		-v:resetOnPlay
+																			-b:true
 																		-a:transitions
 																			-k:i
 																				-o:d
@@ -124,42 +136,18 @@ use numeric depth: false
 															-k:i
 																-o:d
 																	-v:type
-																		-s:AnimationClipState
+																		-s:AnimationGraphState
 																	-o:ptr
 																		-v:stateName
-																			-s:Idle
+																			-s:Stand
 																		-o:editorPosition
 																			-v:x
-																				-f:-320
+																				-f:-400
 																			-v:y
-																				-f:128
+																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:3
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionAnd
-																							-o:ptr
-																								-a:conditions
-																									-k:i
-																										-o:d
-																											-v:type
-																												-s:AnimationStateConditionBool
-																											-o:ptr
-																												-v:variableName
-																													-s:Run
-																												-v:value
-																													-b:true
-																						-o:exitTime
-																							-v:exitTime
-																								-f:0
 																			-k:i
 																				-o:d
 																					-v:type
@@ -172,14 +160,720 @@ use numeric depth: false
 																								-s:AnimationStateConditionBool
 																							-o:ptr
 																								-v:variableName
-																									-s:Walk
+																									-s:Grounded
+																								-v:value
+																									-b:false
+																						-o:exitTime
+																							-v:duration
+																								-f:0.2
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:2
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionBool
+																							-o:ptr
+																								-v:variableName
+																									-s:Crouch
 																								-v:value
 																									-b:true
 																						-o:exitTime
 																							-v:duration
-																								-f:0.1
+																								-f:0.15
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:6
+																						-o:ruleGraph
+																							-v:type
+																								-s:FluxGraph
+																							-o:ptr
+																								-a:nodes
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:0
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:500
+																												-v:y
+																													-f:0
+																											-o:native
+																												-v:type
+																													-s:AnimationTransitionResultNode
+																												-o:ptr
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:1
+																											-v:type
+																												-s:Evaluate
+																											-o:position
+																												-v:x
+																													-f:220
+																												-v:y
+																													-f:0
+																											-v:callableObject
+																												-s:MathUtils
+																											-v:callableFunction
+																												-s:BoolAnd
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:2
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:-200
+																												-v:y
+																													-f:-100
+																											-o:native
+																												-v:type
+																													-s:AnimationGetParameterNode
+																												-o:ptr
+																													-v:parameter
+																														-s:Dance
+																													-v:type
+																														-s:Bool
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:3
+																											-v:type
+																												-s:Evaluate
+																											-o:position
+																												-v:x
+																													-f:-10
+																												-v:y
+																													-f:80
+																											-v:callableObject
+																												-s:MathUtils
+																											-v:callableFunction
+																												-s:IsFloatLess
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:4
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:-400
+																												-v:y
+																													-f:60
+																											-o:native
+																												-v:type
+																													-s:AnimationGetParameterNode
+																												-o:ptr
+																													-v:parameter
+																														-s:Speed
+																													-v:type
+																														-s:Float
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:5
+																											-v:type
+																												-s:Constant
+																											-o:position
+																												-v:x
+																													-f:-400
+																												-v:y
+																													-f:180
+																											-o:constant
+																												-v:typeInfo
+																													-s:float
+																												-v:float
+																													-f:0.1
+																								-a:links
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:2
+																											-v:targetNode
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:3
+																											-v:targetNode
+																												-i:1
+																											-v:targetPin
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:4
+																											-v:targetNode
+																												-i:3
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:5
+																											-v:targetNode
+																												-i:3
+																											-v:targetPin
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:1
+																											-v:targetNode
+																												-i:0
+																								-a:variables
+																								-v:nextNodeId
+																									-i:6
+																								-v:domain
+																									-s:Animation
+																						-o:exitTime
+																							-v:duration
+																								-f:0.3
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																		-v:cycleDuration
+																			-f:1
+																		-o:graph
+																			-v:type
+																				-s:FluxGraph
+																			-o:ptr
+																				-a:nodes
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:0
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:400
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationOutputNode
+																								-o:ptr
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:1
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:100
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationBlendSpace1DNode
+																								-o:ptr
+																									-a:samples
+																										-k:i
+																											-o:d
+																												-o:clip
+																													-v:mode
+																														-s:File
+																													-v:path
+																														-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
+																												-o:position
+																													-v:x
+																														-f:0
+																													-v:y
+																														-f:0
+																										-k:i
+																											-o:d
+																												-o:clip
+																													-v:mode
+																														-s:File
+																													-v:path
+																														-s:Packages/Animations Collection/Humanoid/Animations/Walk.animation
+																												-o:position
+																													-v:x
+																														-f:4
+																													-v:y
+																														-f:0
+																										-k:i
+																											-o:d
+																												-o:clip
+																													-v:mode
+																														-s:File
+																													-v:path
+																														-s:Packages/Animations Collection/Humanoid/Animations/Run.animation
+																												-o:position
+																													-v:x
+																														-f:10
+																													-v:y
+																														-f:0
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:2
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:-500
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationGetParameterNode
+																								-o:ptr
+																									-v:parameter
+																										-s:Speed
+																									-v:type
+																										-s:Float
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:3
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:-200
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationInterpToNode
+																								-o:ptr
+																									-v:speed
+																										-f:6
+																				-a:links
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:2
+																							-v:targetNode
+																								-i:3
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:3
+																							-v:targetNode
+																								-i:1
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:1
+																							-v:targetNode
+																								-i:0
+																				-a:variables
+																				-v:nextNodeId
+																					-i:4
+																				-v:domain
+																					-s:Animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Stand To Crouch
+																		-o:editorPosition
+																			-v:x
+																				-f:-400
+																			-v:y
+																				-f:260
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:3
+																						-o:exitTime
+																							-v:duration
+																								-f:0.15
 																							-v:exitTime
-																								-f:0
+																								-f:0.85
+																		-o:clip
+																			-v:mode
+																				-s:File
+																			-v:path
+																				-s:Packages/Animations Collection/Animations/Standing To Crouched.animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationGraphState
+																	-o:ptr
+																		-v:stateName
+																			-s:Crouch
+																		-o:editorPosition
+																			-v:x
+																				-f:-100
+																			-v:y
+																				-f:260
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:7
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionBool
+																							-o:ptr
+																								-v:variableName
+																									-s:Grounded
+																								-v:value
+																									-b:false
+																						-o:exitTime
+																							-v:duration
+																								-f:0.2
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:5
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionAnd
+																							-o:ptr
+																								-a:conditions
+																									-k:i
+																										-o:d
+																											-v:type
+																												-s:AnimationStateConditionBool
+																											-o:ptr
+																												-v:variableName
+																													-s:Crouch
+																												-v:value
+																													-b:false
+																									-k:i
+																										-o:d
+																											-v:type
+																												-s:AnimationStateConditionFloat
+																											-o:ptr
+																												-v:variableName
+																													-s:Speed
+																												-v:value
+																													-f:6
+																												-v:comparison
+																													-s:Greater
+																						-o:exitTime
+																							-v:duration
+																								-f:0.15
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:4
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionBool
+																							-o:ptr
+																								-v:variableName
+																									-s:Crouch
+																								-v:value
+																									-b:false
+																						-o:exitTime
+																							-v:duration
+																								-f:0.15
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																		-v:cycleDuration
+																			-f:1
+																		-o:graph
+																			-v:type
+																				-s:FluxGraph
+																			-o:ptr
+																				-a:nodes
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:0
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:400
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationOutputNode
+																								-o:ptr
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:1
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:100
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationBlendSpace1DNode
+																								-o:ptr
+																									-a:samples
+																										-k:i
+																											-o:d
+																												-o:clip
+																													-v:mode
+																														-s:File
+																													-v:path
+																														-s:Packages/Animations Collection/Animations/Crouching Idle.animation
+																												-o:position
+																													-v:x
+																														-f:0
+																													-v:y
+																														-f:0
+																										-k:i
+																											-o:d
+																												-o:clip
+																													-v:mode
+																														-s:File
+																													-v:path
+																														-s:Packages/Animations Collection/Animations/Crouched Walking.animation
+																												-o:position
+																													-v:x
+																														-f:2
+																													-v:y
+																														-f:0
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:2
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:-500
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationGetParameterNode
+																								-o:ptr
+																									-v:parameter
+																										-s:Speed
+																									-v:type
+																										-s:Float
+																					-k:i
+																						-o:d
+																							-v:id
+																								-i:3
+																							-v:type
+																								-s:Native
+																							-o:position
+																								-v:x
+																									-f:-200
+																								-v:y
+																									-f:0
+																							-o:native
+																								-v:type
+																									-s:AnimationInterpToNode
+																								-o:ptr
+																									-v:speed
+																										-f:6
+																				-a:links
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:2
+																							-v:targetNode
+																								-i:3
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:3
+																							-v:targetNode
+																								-i:1
+																					-k:i
+																						-o:d
+																							-v:sourceNode
+																								-i:1
+																							-v:targetNode
+																								-i:0
+																				-a:variables
+																				-v:nextNodeId
+																					-i:4
+																				-v:domain
+																					-s:Animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Crouch To Stand
+																		-o:editorPosition
+																			-v:x
+																				-f:-100
+																			-v:y
+																				-f:0
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:1
+																						-o:exitTime
+																							-v:duration
+																								-f:0.15
+																							-v:exitTime
+																								-f:0.85
+																		-o:clip
+																			-v:mode
+																				-s:File
+																			-v:path
+																				-s:Packages/Animations Collection/Animations/Crouched To Standing.animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Crouch To Sprint
+																		-o:editorPosition
+																			-v:x
+																				-f:200
+																			-v:y
+																				-f:260
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:1
+																						-o:exitTime
+																							-v:duration
+																								-f:0.2
+																							-v:exitTime
+																								-f:0.8
+																		-o:clip
+																			-v:mode
+																				-s:File
+																			-v:path
+																				-s:Packages/Animations Collection/Animations/Crouched To Sprinting.animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Dance
+																		-o:editorPosition
+																			-v:x
+																				-f:-400
+																			-v:y
+																				-f:-260
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:1
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionOr
+																							-o:ptr
+																								-a:conditions
+																									-k:i
+																										-o:d
+																											-v:type
+																												-s:AnimationStateConditionBool
+																											-o:ptr
+																												-v:variableName
+																													-s:Dance
+																												-v:value
+																													-b:false
+																									-k:i
+																										-o:d
+																											-v:type
+																												-s:AnimationStateConditionFloat
+																											-o:ptr
+																												-v:variableName
+																													-s:Speed
+																												-v:value
+																													-f:0.5
+																												-v:comparison
+																													-s:Greater
+																						-o:exitTime
+																							-v:duration
+																								-f:0.3
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																		-o:clip
+																			-v:mode
+																				-s:File
+																			-v:path
+																				-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Fall
+																		-o:editorPosition
+																			-v:x
+																				-f:200
+																			-v:y
+																				-f:-260
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
 																			-k:i
 																				-o:d
 																					-v:type
@@ -192,155 +886,21 @@ use numeric depth: false
 																								-s:AnimationStateConditionBool
 																							-o:ptr
 																								-v:variableName
-																									-s:Dancing
+																									-s:Grounded
 																								-v:value
 																									-b:true
 																						-o:exitTime
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:Walk
-																		-o:editorPosition
-																			-v:x
-																				-f:-560
-																			-v:y
-																				-f:-96
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:1
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionAnd
-																							-o:ptr
-																								-a:conditions
-																									-k:i
-																										-o:d
-																											-v:type
-																												-s:AnimationStateConditionBool
-																											-o:ptr
-																												-v:variableName
-																													-s:Idle
-																												-v:value
-																													-b:true
-																						-o:exitTime
 																							-v:duration
-																								-f:0.15
-																							-v:exitTime
-																								-f:0
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:3
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionAnd
-																							-o:ptr
-																								-a:conditions
-																									-k:i
-																										-o:d
-																											-v:type
-																												-s:AnimationStateConditionBool
-																											-o:ptr
-																												-v:variableName
-																													-s:Run
-																												-v:value
-																													-b:true
-																						-o:exitTime
-																							-v:exitTime
-																								-f:0
+																								-f:0.1
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
 																		-o:clip
 																			-v:mode
 																				-s:File
 																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Walk.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:Run
-																		-o:editorPosition
-																			-v:x
-																				-f:-128
-																			-v:y
-																				-f:-96
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:1
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionAnd
-																							-o:ptr
-																								-a:conditions
-																									-k:i
-																										-o:d
-																											-v:type
-																												-s:AnimationStateConditionBool
-																											-o:ptr
-																												-v:variableName
-																													-s:Idle
-																												-v:value
-																													-b:true
-																						-o:exitTime
-																							-v:duration
-																								-f:0.15
-																							-v:exitTime
-																								-f:0
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:2
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionAnd
-																							-o:ptr
-																								-a:conditions
-																									-k:i
-																										-o:d
-																											-v:type
-																												-s:AnimationStateConditionBool
-																											-o:ptr
-																												-v:variableName
-																													-s:Walk
-																												-v:value
-																													-b:true
-																						-o:exitTime
-																							-v:exitTime
-																								-f:0
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Run.animation
+																				-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
 															-k:i
 																-o:d
 																	-v:type
@@ -349,8 +909,10 @@ use numeric depth: false
 																		-v:stateName
 																			-s:Land
 																		-o:editorPosition
+																			-v:x
+																				-f:200
 																			-v:y
-																				-f:128
+																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -361,59 +923,11 @@ use numeric depth: false
 																					-o:ptr
 																						-v:targetIndex
 																							-i:1
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Idle
-																								-v:value
-																									-b:true
 																						-o:exitTime
 																							-v:duration
-																								-f:0.5
+																								-f:0.3
 																							-v:exitTime
 																								-f:0.5
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:3
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Run
-																								-v:value
-																									-b:true
-																						-o:exitTime
-																							-v:duration
-																								-f:0.75
-																							-v:exitTime
-																								-f:0.25
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:2
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Walk
-																								-v:value
-																									-b:true
-																						-o:exitTime
-																							-v:duration
-																								-f:0.75
-																							-v:exitTime
-																								-f:0.25
 																		-o:clip
 																			-v:mode
 																				-s:File
@@ -428,9 +942,9 @@ use numeric depth: false
 																			-s:Jump
 																		-o:editorPosition
 																			-v:x
-																				-f:560
+																				-f:500
 																			-v:y
-																				-f:128
+																				-f:-260
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -440,150 +954,39 @@ use numeric depth: false
 																						-s:AnimationStateTransition
 																					-o:ptr
 																						-v:targetIndex
-																							-i:6
-																						-o:exitTime
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:Fall
-																		-o:editorPosition
-																			-v:x
-																				-f:272
-																			-v:y
-																				-f:128
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:4
+																							-i:8
 																						-o:condition
 																							-v:type
 																								-s:AnimationStateConditionBool
 																							-o:ptr
 																								-v:variableName
-																									-s:Falling
-																						-o:exitTime
-																							-v:duration
-																								-f:0
-																							-v:exitTime
-																								-f:0
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:Start Walking
-																		-o:editorPosition
-																			-v:x
-																				-f:-656
-																			-v:y
-																				-f:80
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:2
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Walk
-																								-v:value
-																									-b:true
-																						-o:exitTime
-																							-v:duration
-																								-f:0.2
-																							-v:exitTime
-																								-f:0
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:1
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Idle
+																									-s:Grounded
 																								-v:value
 																									-b:true
 																						-o:exitTime
 																							-v:duration
 																								-f:0.1
+																							-v:fixedDuration
+																								-b:true
 																							-v:exitTime
-																								-f:0
+																								-f:0.3
 																			-k:i
 																				-o:d
 																					-v:type
 																						-s:AnimationStateTransition
 																					-o:ptr
 																						-v:targetIndex
-																							-i:3
-																						-o:condition
-																							-v:type
-																								-s:AnimationStateConditionBool
-																							-o:ptr
-																								-v:variableName
-																									-s:Run
-																								-v:value
-																									-b:true
+																							-i:7
 																						-o:exitTime
 																							-v:duration
-																								-f:0.15
+																								-f:0.1
 																							-v:exitTime
-																								-f:0
+																								-f:0.9
 																		-o:clip
 																			-v:mode
 																				-s:File
 																			-v:path
-																				-s:Packages/Animations Collection/Animations/Start Walking.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:Dancing
-																		-o:editorPosition
-																			-v:x
-																				-f:96
-																			-v:y
-																				-f:304
-																		-v:resetOnPlay
-																			-b:true
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
+																				-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
 															-k:i
 																-o:d
 																	-v:type
@@ -593,9 +996,11 @@ use numeric depth: false
 																			-s:Any State
 																		-o:editorPosition
 																			-v:x
-																				-f:-320
+																				-f:500
 																			-v:y
-																				-f:520
+																				-f:0
+																		-v:resetOnPlay
+																			-b:true
 																		-a:transitions
 																			-k:i
 																				-o:d
@@ -603,7 +1008,7 @@ use numeric depth: false
 																						-s:AnimationStateTransition
 																					-o:ptr
 																						-v:targetIndex
-																							-i:5
+																							-i:9
 																						-o:condition
 																							-v:type
 																								-s:AnimationStateConditionTrigger
@@ -628,169 +1033,13 @@ use numeric depth: false
 																			-s:Exit
 																		-o:editorPosition
 																			-v:x
-																				-f:580
+																				-f:800
 																			-v:y
-																				-f:320
-								-k:i
-									-o:d
-										-v:id
-											-i:3
-										-v:type
-											-s:Native
-										-o:position
-											-v:x
-												-f:-414
-											-v:y
-												-f:218
-										-o:native
-											-v:type
-												-s:AnimationStateMachineNode
-											-o:ptr
-												-v:name
-													-s:Jump
-												-o:stateMachine
-													-v:type
-														-s:AnimationStateMachine
-													-o:ptr
-														-a:states
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationEntryPointState
-																	-o:ptr
-																		-v:stateName
-																			-s:AnimationEntryPointState
-																		-o:editorPosition
-																			-v:x
-																				-f:-160
-																			-v:y
-																				-f:256
+																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:1
-																						-o:exitTime
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:AnimationClipState
-																		-o:editorPosition
-																			-v:x
-																				-f:-144
-																			-v:y
-																				-f:16
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:2
-																						-o:exitTime
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:AnimationClipState
-																		-o:editorPosition
-																			-v:x
-																				-f:112
-																			-v:y
-																				-f:-176
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:3
-																						-o:exitTime
-																							-v:duration
-																								-f:0
-																							-v:exitTime
-																								-f:1
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationClipState
-																	-o:ptr
-																		-v:stateName
-																			-s:AnimationClipState
-																		-o:editorPosition
-																			-v:x
-																				-f:-384
-																			-v:y
-																				-f:-176
-																		-v:resetOnPlay
-																			-b:true
-																		-a:transitions
-																			-k:i
-																				-o:d
-																					-v:type
-																						-s:AnimationStateTransition
-																					-o:ptr
-																						-v:targetIndex
-																							-i:1
-																						-o:exitTime
-																		-o:clip
-																			-v:mode
-																				-s:File
-																			-v:path
-																				-s:Packages/Animations Collection/Humanoid/Animations/Land.animation
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationAnyState
-																	-o:ptr
-																		-v:stateName
-																			-s:Any State
-																		-o:editorPosition
-																			-v:x
-																				-f:-368
-																			-v:y
-																				-f:112
-															-k:i
-																-o:d
-																	-v:type
-																		-s:AnimationExitState
-																	-o:ptr
-																		-v:stateName
-																			-s:Exit
-																		-o:editorPosition
-																			-v:x
-																				-f:400
 							-a:links
-								-k:i
-									-o:d
-										-v:sourceNode
-											-i:1
 								-k:i
 									-o:d
 										-v:sourceNode
@@ -800,13 +1049,11 @@ use numeric depth: false
 								-k:i
 									-o:d
 										-v:sourceNode
-											-i:3
+											-i:1
 										-v:targetNode
-											-i:1
-										-v:targetPin
-											-i:1
+											-i:0
 							-a:variables
 							-v:nextNodeId
-								-i:4
+								-i:3
 							-v:domain
 								-s:Animation

@@ -31,6 +31,10 @@ use numeric depth: false
 									-s:Float
 								-v:defaultFloat
 									-f:0
+						-k:i
+							-o:d
+								-v:name
+									-s:Dance
 					-o:graph
 						-v:type
 							-s:FluxGraph
@@ -281,6 +285,164 @@ use numeric depth: false
 																								-b:true
 																							-v:hasExitTime
 																								-b:false
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:5
+																						-o:ruleGraph
+																							-v:type
+																								-s:FluxGraph
+																							-o:ptr
+																								-a:nodes
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:0
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:500
+																												-v:y
+																													-f:0
+																											-o:native
+																												-v:type
+																													-s:AnimationTransitionResultNode
+																												-o:ptr
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:1
+																											-v:type
+																												-s:Evaluate
+																											-o:position
+																												-v:x
+																													-f:220
+																												-v:y
+																													-f:0
+																											-v:callableObject
+																												-s:MathUtils
+																											-v:callableFunction
+																												-s:BoolAnd
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:2
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:-200
+																												-v:y
+																													-f:-100
+																											-o:native
+																												-v:type
+																													-s:AnimationGetParameterNode
+																												-o:ptr
+																													-v:parameter
+																														-s:Dance
+																													-v:type
+																														-s:Bool
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:3
+																											-v:type
+																												-s:Evaluate
+																											-o:position
+																												-v:x
+																													-f:-10
+																												-v:y
+																													-f:80
+																											-v:callableObject
+																												-s:MathUtils
+																											-v:callableFunction
+																												-s:IsFloatLess
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:4
+																											-v:type
+																												-s:Native
+																											-o:position
+																												-v:x
+																													-f:-400
+																												-v:y
+																													-f:60
+																											-o:native
+																												-v:type
+																													-s:AnimationGetParameterNode
+																												-o:ptr
+																													-v:parameter
+																														-s:Speed
+																													-v:type
+																														-s:Float
+																									-k:i
+																										-o:d
+																											-v:id
+																												-i:5
+																											-v:type
+																												-s:Constant
+																											-o:position
+																												-v:x
+																													-f:-400
+																												-v:y
+																													-f:180
+																											-o:constant
+																												-v:typeInfo
+																													-s:float
+																												-v:float
+																													-f:0.1
+																								-a:links
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:2
+																											-v:targetNode
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:3
+																											-v:targetNode
+																												-i:1
+																											-v:targetPin
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:4
+																											-v:targetNode
+																												-i:3
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:5
+																											-v:targetNode
+																												-i:3
+																											-v:targetPin
+																												-i:1
+																									-k:i
+																										-o:d
+																											-v:sourceNode
+																												-i:1
+																											-v:targetNode
+																												-i:0
+																								-a:variables
+																								-v:nextNodeId
+																									-i:6
+																								-v:domain
+																									-s:Animation
+																						-o:exitTime
+																							-v:duration
+																								-f:0.3
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
 																		-v:cycleDuration
 																			-f:1
 																		-o:graph
@@ -477,6 +639,48 @@ use numeric depth: false
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
+															-k:i
+																-o:d
+																	-v:type
+																		-s:AnimationClipState
+																	-o:ptr
+																		-v:stateName
+																			-s:Dance
+																		-o:editorPosition
+																			-v:x
+																				-f:-640
+																			-v:y
+																				-f:0
+																		-v:resetOnPlay
+																			-b:true
+																		-a:transitions
+																			-k:i
+																				-o:d
+																					-v:type
+																						-s:AnimationStateTransition
+																					-o:ptr
+																						-v:targetIndex
+																							-i:1
+																						-o:condition
+																							-v:type
+																								-s:AnimationStateConditionBool
+																							-o:ptr
+																								-v:variableName
+																									-s:Dance
+																								-v:value
+																									-b:false
+																						-o:exitTime
+																							-v:duration
+																								-f:0.3
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
+																		-o:clip
+																			-v:mode
+																				-s:File
+																			-v:path
+																				-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
 							-a:links
 								-k:i
 									-o:d
