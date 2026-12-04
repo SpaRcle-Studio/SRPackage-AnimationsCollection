@@ -9,30 +9,53 @@ use tabs: true
 				4-v:type
 					5-s:AnimationGraph
 				4-o:ptr
-					5-a:boolTable
-						6-k:item
-							7-v:first
-								8-s:Walk
-							7-v:second
-								8-b:false
-						6-k:item
-							7-v:first
-								8-s:Falling
-							7-v:second
-								8-b:false
-						6-k:item
-							7-v:first
-								8-s:Run
-							7-v:second
-								8-b:false
-						6-k:item
-							7-v:first
-								8-s:Idle
-							7-v:second
-								8-b:true
-					5-a:intTable
-					5-a:floatTable
-					5-a:stringTable
+					5-a:parameters
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Walk
+								8-v:type
+									9-s:Bool
+								8-v:defaultBool
+									9-b:false
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Falling
+								8-v:type
+									9-s:Bool
+								8-v:defaultBool
+									9-b:false
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Run
+								8-v:type
+									9-s:Bool
+								8-v:defaultBool
+									9-b:false
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Idle
+								8-v:type
+									9-s:Bool
+								8-v:defaultBool
+									9-b:true
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Dancing
+								8-v:type
+									9-s:Bool
+								8-v:defaultBool
+									9-b:false
+						6-k:i
+							7-o:d
+								8-v:name
+									9-s:Jump
+								8-v:type
+									9-s:Trigger
 					5-a:nodes
 						6-k:i
 							7-o:d
@@ -90,10 +113,6 @@ use tabs: true
 										10-v:type
 											11-s:AnimationStateMachine
 										10-o:ptr
-											11-a:boolTable
-											11-a:intTable
-											11-a:floatTable
-											11-a:stringTable
 											11-a:states
 												12-k:i
 													13-o:d
@@ -193,8 +212,11 @@ use tabs: true
 																					21-v:value
 																						22-b:true
 																			19-o:exitTime
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -260,8 +282,11 @@ use tabs: true
 																			19-o:exitTime
 																				20-v:exitTime
 																					21-f:0
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Walk.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Walk.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -327,8 +352,11 @@ use tabs: true
 																			19-o:exitTime
 																				20-v:exitTime
 																					21-f:0
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Run.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Run.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -402,8 +430,11 @@ use tabs: true
 																					21-f:0.75
 																				20-v:exitTime
 																					21-f:0.25
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Land.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Land.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -427,8 +458,11 @@ use tabs: true
 																			19-v:targetIndex
 																				20-i:6
 																			19-o:exitTime
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -462,8 +496,11 @@ use tabs: true
 																					21-f:0
 																				20-v:exitTime
 																					21-f:0
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -539,8 +576,11 @@ use tabs: true
 																					21-f:0.15
 																				20-v:exitTime
 																					21-f:0
-															15-v:animation
-																16-s:Packages/Animations Collection/Animations/Start Walking.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Animations/Start Walking.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -555,8 +595,54 @@ use tabs: true
 																	17-f:304
 															15-v:resetOnPlay
 																16-b:true
-															15-v:animation
-																16-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Animations/Rumba Dancing.animation
+												12-k:i
+													13-o:d
+														14-v:type
+															15-s:AnimationAnyState
+														14-o:ptr
+															15-o:editorPosition
+																16-v:x
+																	17-f:-320
+																16-v:y
+																	17-f:520
+															15-a:transitions
+																16-k:i
+																	17-o:d
+																		18-v:type
+																			19-s:AnimationStateTransition
+																		18-o:ptr
+																			19-v:targetIndex
+																				20-i:5
+																			19-o:condition
+																				20-v:type
+																					21-s:AnimationStateConditionTrigger
+																				20-o:ptr
+																					21-v:variableName
+																						22-s:Jump
+																			19-o:exitTime
+																				20-v:duration
+																					21-f:0.1
+																				20-v:fixedDuration
+																					21-b:true
+																				20-v:hasExitTime
+																					21-b:false
+																			19-v:canTransitionToSelf
+																				20-b:false
+												12-k:i
+													13-o:d
+														14-v:type
+															15-s:AnimationExitState
+														14-o:ptr
+															15-o:editorPosition
+																16-v:x
+																	17-f:580
+																16-v:y
+																	17-f:320
 						6-k:i
 							7-o:d
 								8-v:type
@@ -571,10 +657,6 @@ use tabs: true
 										10-v:type
 											11-s:AnimationStateMachine
 										10-o:ptr
-											11-a:boolTable
-											11-a:intTable
-											11-a:floatTable
-											11-a:stringTable
 											11-a:states
 												12-k:i
 													13-o:d
@@ -622,8 +704,11 @@ use tabs: true
 																			19-v:targetIndex
 																				20-i:2
 																			19-o:exitTime
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Jump.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -651,8 +736,11 @@ use tabs: true
 																					21-f:0
 																				20-v:exitTime
 																					21-f:1
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Fall.animation
 												12-k:i
 													13-o:d
 														14-v:type
@@ -676,5 +764,8 @@ use tabs: true
 																			19-v:targetIndex
 																				20-i:1
 																			19-o:exitTime
-															15-v:animation
-																16-s:Packages/Animations Collection/Humanoid/Animations/Land.animation
+															15-o:clip
+																16-v:mode
+																	17-s:File
+																16-v:path
+																	17-s:Packages/Animations Collection/Humanoid/Animations/Land.animation

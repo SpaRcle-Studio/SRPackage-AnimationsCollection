@@ -5,15 +5,19 @@ use tabs: true
 		2-v:type
 			3-s:AnimationClip
 		2-o:ptr
-			3-v:clipName
-				4-s:Unreal Take
-			3-v:clipPath
-				4-s:Packages/Animations Collection/Humanoid/Raw/AS_UE5_MF_Walk_Fwd.fbx
-			3-o:rig
-				4-v:id
-					5-s:Packages/Animations Collection/Rig/FortniteHumanoid.rig
-			3-a:excludedBones
-				4-k:item
-					5-v:first
-						6-s:root
-					5-o:second
+			3-o:data
+				4-v:type
+					5-s:AnimationClipData
+				4-o:ptr
+					5-v:clipName
+						6-s:Unreal Take
+					5-v:clipPath
+						6-s:Packages/Animations Collection/Humanoid/Raw/AS_UE5_MF_Walk_Fwd.fbx
+					5-o:rig
+						6-v:id
+							7-s:Packages/Animations Collection/Rig/FortniteHumanoid.rig
+					5-a:excludedBones
+						6-k:item
+							7-v:first
+								8-s:root
+							7-o:second
