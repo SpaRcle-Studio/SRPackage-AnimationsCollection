@@ -254,7 +254,7 @@ use numeric depth: false
 																			-s:Vec2
 																		-o:value
 																			-v:x
-																				-f:30
+																				-f:60
 																			-v:y
 																				-f:30
 																-k:i
@@ -284,7 +284,7 @@ use numeric depth: false
 						-o:ptr
 							-o:scale
 								-v:x
-									-f:30
+									-f:60
 								-v:y
 									-f:1
 								-v:z

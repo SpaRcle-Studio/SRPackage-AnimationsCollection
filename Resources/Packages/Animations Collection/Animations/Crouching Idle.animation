@@ -1,24 +1,31 @@
 sra format
 use tabs: true
-0-r:Root
-	1-o:asset
-		2-v:type
-			3-s:AnimationClip
-		2-o:ptr
-			3-o:data
-				4-v:type
-					5-s:AnimationClipData
-				4-o:ptr
-					5-v:clipName
-						6-s:mixamo.com
-					5-v:clipPath
-						6-s:Packages/Animations Collection/Raw/Crouching Idle.fbx
-					5-o:rig
-						6-v:id
-							7-s:Packages/Animations Collection/Rig/Mixamo.rig
-					5-v:bonePrefixFrom
-						6-s:mixamorig:
-					5-v:bonePrefixTo
-						6-s:mixamorig1:
-					5-a:excludedBones
-					5-a:lockedBones
+use numeric depth: false
+-r:Root
+	-o:asset
+		-v:type
+			-s:AnimationClip
+		-o:ptr
+			-o:data
+				-v:type
+					-s:AnimationClipData
+				-o:ptr
+					-v:clipName
+						-s:mixamo.com
+					-v:clipPath
+						-s:Packages/Animations Collection/Raw/Crouching Idle.fbx
+					-o:rig
+						-v:id
+							-s:Packages/Animations Collection/Rig/Mixamo.rig
+					-v:bonePrefixFrom
+						-s:mixamorig:
+					-v:bonePrefixTo
+						-s:mixamorig1:
+					-a:excludedBones
+					-a:lockedBones
+						-k:item
+							-v:first
+								-s:mixamorig1:Hips
+							-o:second
+								-v:translation
+									-s:Z
