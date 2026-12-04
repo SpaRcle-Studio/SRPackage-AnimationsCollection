@@ -46,6 +46,8 @@ use tabs: true
 											11-v:type
 												12-s:AnimationStateMachineNode
 											11-o:ptr
+												12-v:name
+													13-s:Idle
 												12-o:stateMachine
 													13-v:type
 														14-s:AnimationStateMachine
