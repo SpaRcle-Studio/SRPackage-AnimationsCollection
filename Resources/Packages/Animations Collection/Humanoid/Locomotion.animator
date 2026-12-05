@@ -51,8 +51,6 @@ use numeric depth: false
 										-o:position
 											-v:x
 												-f:700
-											-v:y
-												-f:0
 										-o:native
 											-v:type
 												-s:AnimationOutputNode
@@ -66,8 +64,6 @@ use numeric depth: false
 										-o:position
 											-v:x
 												-f:380
-											-v:y
-												-f:0
 										-o:native
 											-v:type
 												-s:AnimationSlotNode
@@ -92,11 +88,6 @@ use numeric depth: false
 											-i:2
 										-v:type
 											-s:Native
-										-o:position
-											-v:x
-												-f:0
-											-v:y
-												-f:0
 										-o:native
 											-v:type
 												-s:AnimationStateMachineNode
@@ -118,8 +109,6 @@ use numeric depth: false
 																		-o:editorPosition
 																			-v:x
 																				-f:-700
-																			-v:y
-																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -143,8 +132,6 @@ use numeric depth: false
 																		-o:editorPosition
 																			-v:x
 																				-f:-400
-																			-v:y
-																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -161,8 +148,6 @@ use numeric depth: false
 																							-o:ptr
 																								-v:variableName
 																									-s:Grounded
-																								-v:value
-																									-b:false
 																						-o:exitTime
 																							-v:duration
 																								-f:0.2
@@ -199,6 +184,13 @@ use numeric depth: false
 																					-o:ptr
 																						-v:targetIndex
 																							-i:6
+																						-o:exitTime
+																							-v:duration
+																								-f:0.3
+																							-v:fixedDuration
+																								-b:true
+																							-v:hasExitTime
+																								-b:false
 																						-o:ruleGraph
 																							-v:type
 																								-s:FluxGraph
@@ -213,8 +205,6 @@ use numeric depth: false
 																											-o:position
 																												-v:x
 																													-f:500
-																												-v:y
-																													-f:0
 																											-o:native
 																												-v:type
 																													-s:AnimationTransitionResultNode
@@ -228,8 +218,6 @@ use numeric depth: false
 																											-o:position
 																												-v:x
 																													-f:220
-																												-v:y
-																													-f:0
 																											-v:callableObject
 																												-s:MathUtils
 																											-v:callableFunction
@@ -285,8 +273,6 @@ use numeric depth: false
 																												-o:ptr
 																													-v:parameter
 																														-s:Speed
-																													-v:type
-																														-s:Float
 																									-k:i
 																										-o:d
 																											-v:id
@@ -336,22 +322,11 @@ use numeric depth: false
 																										-o:d
 																											-v:sourceNode
 																												-i:1
-																											-v:targetNode
-																												-i:0
 																								-a:variables
 																								-v:nextNodeId
 																									-i:6
 																								-v:domain
 																									-s:Animation
-																						-o:exitTime
-																							-v:duration
-																								-f:0.3
-																							-v:fixedDuration
-																								-b:true
-																							-v:hasExitTime
-																								-b:false
-																		-v:cycleDuration
-																			-f:1
 																		-o:graph
 																			-v:type
 																				-s:FluxGraph
@@ -366,8 +341,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:400
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationOutputNode
@@ -381,8 +354,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:100
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationBlendSpace1DNode
@@ -395,11 +366,6 @@ use numeric depth: false
 																														-s:File
 																													-v:path
 																														-s:Packages/Animations Collection/Humanoid/Animations/Idle.animation
-																												-o:position
-																													-v:x
-																														-f:0
-																													-v:y
-																														-f:0
 																										-k:i
 																											-o:d
 																												-o:clip
@@ -410,8 +376,6 @@ use numeric depth: false
 																												-o:position
 																													-v:x
 																														-f:4
-																													-v:y
-																														-f:0
 																										-k:i
 																											-o:d
 																												-o:clip
@@ -422,8 +386,6 @@ use numeric depth: false
 																												-o:position
 																													-v:x
 																														-f:10
-																													-v:y
-																														-f:0
 																					-k:i
 																						-o:d
 																							-v:id
@@ -433,16 +395,12 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:-500
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationGetParameterNode
 																								-o:ptr
 																									-v:parameter
 																										-s:Speed
-																									-v:type
-																										-s:Float
 																					-k:i
 																						-o:d
 																							-v:id
@@ -452,8 +410,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:-200
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationInterpToNode
@@ -477,8 +433,6 @@ use numeric depth: false
 																						-o:d
 																							-v:sourceNode
 																								-i:1
-																							-v:targetNode
-																								-i:0
 																				-a:variables
 																				-v:nextNodeId
 																					-i:4
@@ -508,9 +462,9 @@ use numeric depth: false
 																							-i:3
 																						-o:exitTime
 																							-v:duration
-																								-f:0.15
+																								-f:0.45
 																							-v:exitTime
-																								-f:0.85
+																								-f:0.55
 																		-o:clip
 																			-v:mode
 																				-s:File
@@ -544,8 +498,6 @@ use numeric depth: false
 																							-o:ptr
 																								-v:variableName
 																									-s:Grounded
-																								-v:value
-																									-b:false
 																						-o:exitTime
 																							-v:duration
 																								-f:0.2
@@ -572,8 +524,6 @@ use numeric depth: false
 																											-o:ptr
 																												-v:variableName
 																													-s:Crouch
-																												-v:value
-																													-b:false
 																									-k:i
 																										-o:d
 																											-v:type
@@ -605,17 +555,13 @@ use numeric depth: false
 																							-o:ptr
 																								-v:variableName
 																									-s:Crouch
-																								-v:value
-																									-b:false
 																						-o:exitTime
-																							-v:duration
-																								-f:0.15
 																							-v:fixedDuration
 																								-b:true
+																							-v:exitTime
+																								-f:0.65
 																							-v:hasExitTime
 																								-b:false
-																		-v:cycleDuration
-																			-f:1
 																		-o:graph
 																			-v:type
 																				-s:FluxGraph
@@ -630,8 +576,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:400
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationOutputNode
@@ -645,8 +589,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:100
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationBlendSpace1DNode
@@ -659,11 +601,6 @@ use numeric depth: false
 																														-s:File
 																													-v:path
 																														-s:Packages/Animations Collection/Animations/Crouching Idle.animation
-																												-o:position
-																													-v:x
-																														-f:0
-																													-v:y
-																														-f:0
 																										-k:i
 																											-o:d
 																												-o:clip
@@ -674,8 +611,6 @@ use numeric depth: false
 																												-o:position
 																													-v:x
 																														-f:2
-																													-v:y
-																														-f:0
 																					-k:i
 																						-o:d
 																							-v:id
@@ -685,16 +620,12 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:-500
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationGetParameterNode
 																								-o:ptr
 																									-v:parameter
 																										-s:Speed
-																									-v:type
-																										-s:Float
 																					-k:i
 																						-o:d
 																							-v:id
@@ -704,8 +635,6 @@ use numeric depth: false
 																							-o:position
 																								-v:x
 																									-f:-200
-																								-v:y
-																									-f:0
 																							-o:native
 																								-v:type
 																									-s:AnimationInterpToNode
@@ -729,8 +658,6 @@ use numeric depth: false
 																						-o:d
 																							-v:sourceNode
 																								-i:1
-																							-v:targetNode
-																								-i:0
 																				-a:variables
 																				-v:nextNodeId
 																					-i:4
@@ -745,9 +672,9 @@ use numeric depth: false
 																			-s:Crouch To Stand
 																		-o:editorPosition
 																			-v:x
-																				-f:-100
+																				-f:-96
 																			-v:y
-																				-f:0
+																				-f:-48
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -760,9 +687,9 @@ use numeric depth: false
 																							-i:1
 																						-o:exitTime
 																							-v:duration
-																								-f:0.15
+																								-f:0.3
 																							-v:exitTime
-																								-f:0.85
+																								-f:0.7
 																		-o:clip
 																			-v:mode
 																				-s:File
@@ -792,9 +719,9 @@ use numeric depth: false
 																							-i:1
 																						-o:exitTime
 																							-v:duration
-																								-f:0.2
+																								-f:0.85
 																							-v:exitTime
-																								-f:0.8
+																								-f:0.25
 																		-o:clip
 																			-v:mode
 																				-s:File
@@ -834,8 +761,6 @@ use numeric depth: false
 																											-o:ptr
 																												-v:variableName
 																													-s:Dance
-																												-v:value
-																													-b:false
 																									-k:i
 																										-o:d
 																											-v:type
@@ -911,8 +836,6 @@ use numeric depth: false
 																		-o:editorPosition
 																			-v:x
 																				-f:200
-																			-v:y
-																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -997,8 +920,6 @@ use numeric depth: false
 																		-o:editorPosition
 																			-v:x
 																				-f:500
-																			-v:y
-																				-f:0
 																		-v:resetOnPlay
 																			-b:true
 																		-a:transitions
@@ -1034,11 +955,8 @@ use numeric depth: false
 																		-o:editorPosition
 																			-v:x
 																				-f:800
-																			-v:y
-																				-f:0
 																		-v:resetOnPlay
 																			-b:true
-																		-a:transitions
 							-a:links
 								-k:i
 									-o:d
@@ -1050,8 +968,6 @@ use numeric depth: false
 									-o:d
 										-v:sourceNode
 											-i:1
-										-v:targetNode
-											-i:0
 							-a:variables
 							-v:nextNodeId
 								-i:3
